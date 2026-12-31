@@ -1,10 +1,27 @@
-# GitHub Unlisted Stars Finder
+# Unlisted-Stars: GitHub Unlisted Stars Finder
+
+[![License: MIT](https://img.shields.io/github/license/RedKaiser505/Unlisted-Stars)](./LICENSE) [![GitHub stars](https://img.shields.io/github/stars/RedKaiser505/Unlisted-Stars)](https://github.com/RedKaiser505/Unlisted-Stars/stargazers) [![Last Commit](https://img.shields.io/github/last-commit/RedKaiser505/Unlisted-Stars)](https://github.com/RedKaiser505/Unlisted-Stars/commits/main) [![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 Find, filter, hide inline, and export GitHub starred repositories that are not assigned to any [GitHub Star List](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars#organizing-starred-repositories-with-lists).
 
 This repository includes:
 - **Standalone Tampermonkey / Violentmonkey userscripts** ready for one-click install.
 - **An interactive web workbench** to customize options, inspect the generated script with syntax highlighting, and test the overlay UI with sample repositories.
+
+![Social preview banner for Unlisted-Stars](docs/assets/social-card.png)
+
+## Table of Contents
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Quick Start / Installation](#quick-start--installation)
+- [Configuration & Usage](#configuration--usage)
+- [Running the Web Workbench Locally](#running-the-web-workbench-locally)
+- [Privacy & Security](#privacy--security)
+- [Troubleshooting](#troubleshooting)
+- [Tech Stack](#tech-stack)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Features
 
@@ -17,16 +34,19 @@ This repository includes:
 - **SPA / Turbo aware:** Handles GitHub's `turbo:load`, `pjax:end`, and client-side navigation automatically.
 - **Resilient list parsing:** Supports `h2`, `h3`, `data-hovercard-type="repository"`, `itemprop="name codeRepository"`, lazy `<turbo-frame src>` / `<include-fragment src>` fragments, and React `embeddedData` JSON payloads.
 
-## Quick Install
+## Screenshots
+
+![Social preview banner for Unlisted-Stars](docs/assets/social-card.png)
+
+## Quick Start / Installation
 
 ### Option A: Install directly in Tampermonkey / Violentmonkey
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) (or [Violentmonkey](https://violentmonkey.github.io/)) in your browser.
    - **Chrome / Edge / Brave (Manifest V3):** Open Extensions → Tampermonkey → Details and enable **Allow User Scripts** (or Developer Mode).
 2. Open the raw file URL for your preferred build:
-   - **Browser Session mode (no token):** `github-unlisted-stars.user.js`
-   - **GraphQL Token mode (1,000+ stars):** `github-unlisted-stars-graphql.user.js`
-   - *(After pushing to GitHub, your install URL will be `https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_REPO>/main/github-unlisted-stars.user.js`.)*
+   - **Browser Session mode (no token):** [`https://raw.githubusercontent.com/RedKaiser505/Unlisted-Stars/main/github-unlisted-stars.user.js`](https://raw.githubusercontent.com/RedKaiser505/Unlisted-Stars/main/github-unlisted-stars.user.js)
+   - **GraphQL Token mode (1,000+ stars):** [`https://raw.githubusercontent.com/RedKaiser505/Unlisted-Stars/main/github-unlisted-stars-graphql.user.js`](https://raw.githubusercontent.com/RedKaiser505/Unlisted-Stars/main/github-unlisted-stars-graphql.user.js)
 3. Click **Install** when prompted by Tampermonkey.
 4. Go to `https://github.com/<your-username>?tab=stars` while signed in and click **Unlisted Stars**.
 
@@ -36,7 +56,7 @@ This repository includes:
 2. Paste the contents of [`github-unlisted-stars.user.js`](./github-unlisted-stars.user.js) (or generate a custom build from the web workbench).
 3. Press `Ctrl+S` / `Cmd+S` to save.
 
-## Configuration
+## Configuration & Usage
 
 You can customize these values either in the **web workbench UI** before downloading or directly inside the `CONFIG` block at the top of the `.user.js` file:
 
@@ -58,6 +78,8 @@ You can customize these values either in the **web workbench UI** before downloa
 ## Running the Web Workbench Locally
 
 ```bash
+git clone https://github.com/RedKaiser505/Unlisted-Stars.git
+cd Unlisted-Stars
 npm install
 npm run dev
 ```
@@ -68,6 +90,7 @@ Useful scripts:
 npm run build            # Build the React + Vite web workbench
 npm run build:userscript # Regenerate and syntax-check standalone .user.js files
 npm run lint             # TypeScript type-check (tsc --noEmit)
+npm run preview          # Preview the production build locally
 ```
 
 ## Privacy & Security
@@ -83,12 +106,21 @@ npm run lint             # TypeScript type-check (tsc --noEmit)
 - **Over 1,000 stars:** Use `github-unlisted-stars-graphql.user.js` for much faster scanning.
 - **Button doesn't appear after navigating:** Refresh once on `?tab=stars` or trigger **Find Unlisted GitHub Stars** from the Tampermonkey toolbar menu.
 
+## Tech Stack
+
+- **Languages:** TypeScript, JavaScript, HTML, CSS
+- **Web Workbench:** React 19, Vite 8, Tailwind CSS 4, Lucide React
+- **Build & Tooling:** esbuild, tsx, Express
+- **Runtime Targets:** Tampermonkey / Violentmonkey userscripts on GitHub
+
 ## Publishing to Userscript Directories
 
 See [`PUBLISHING.md`](./PUBLISHING.md) for ready-to-paste copy and submission instructions for Greasy Fork, OpenUserJS, ScriptCat, and GitHub Gist.
 
-## Contributing & License
+## Contributing
 
 Contributions are welcome — see [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`CHANGELOG.md`](./CHANGELOG.md).
+
+## License
 
 Licensed under the [MIT License](./LICENSE).
