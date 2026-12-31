@@ -1,0 +1,6 @@
+{
+  "name": "Unlisted Stars — GitHub Tampermonkey Script",
+  "description": "Configure, preview, copy, and download a Tampermonkey userscript that finds GitHub starred repositories not organized into any list.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

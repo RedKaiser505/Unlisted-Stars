@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Type-check
+        run: npm run lint
+
+      - name: Build web workbench
+        run: npm run build
+
+      - name: Build and syntax-check standalone userscripts
+        run: npm run build:userscript
+
+      - name: Verify committed userscript artifacts are up to date
+        run: |
+          if [ -n "$(git status --porcelain github-unlisted-stars.user.js github-unlisted-stars-graphql.user.js)" ]; then
+            echo "Generated .user.js files are out of date. Run 'npm run build:userscript' and commit the changes."
+            git diff --stat
+            exit 1
+          fi
